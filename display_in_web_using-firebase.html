@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Detection System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        .status {
+            font-size: 2em;
+            margin-top: 20px;
+        }
+        
+        .safe {
+            color: green;
+        }
+        
+        .danger {
+            color: red;
+        }
+    </style>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+</head>
+
+<body>
+    <h1>Fire Detection System</h1>
+    <div id="status" class="status safe"></div>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "STGSNLJWnr9IbZRxzpcMPelqXl3XR4QKWBVmGgpb",
+            authDomain: "u-lert.firebaseapp.com",
+            projectId: "u-lert",
+            databaseURL: "https://u-lert-default-rtdb.firebaseio.com",
+            storageBucket: "u-lert.appspot.com",
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        var database = firebase.database();
+
+        // Fetch real-time data from Firebase
+        const statusElement = document.getElementById("status");
+
+        // Listen for changes in flame detection status
+        database.ref("FIRE/1-set").on("value", function(snapshot) {
+            const data = snapshot.val();
+            console.log("flameDetected:", flameDetected);
+            var flameDetected = data.Status;
+            if (flameDetected === "Flame detected!") {
+                statusElement.textContent = "Fire Detected!";
+                statusElement.className = "status danger";
+            } else if (flameDetected === "No flame detected!") {
+                statusElement.textContent = "All Safe!";
+                statusElement.className = "status safe";
+            }
+        });
+    </script>
+</body>
+
+</html>
